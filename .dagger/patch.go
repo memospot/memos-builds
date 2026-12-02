@@ -22,6 +22,8 @@ func getLibcVersionForSqlite(ctx context.Context, sqliteVersion string) (string,
 	}
 
 	// Fallback: fetch from upstream.
+	slog.Warn("modernc.org/sqlite version not in pin map; fetching libc pin from upstream",
+		"sqlite", sqliteVersion)
 	upstreamGoMod := dag.HTTP(gomod.UpstreamGoModURL(sqliteVersion))
 	upstreamContents, err := upstreamGoMod.Contents(ctx)
 	if err != nil {

@@ -25,12 +25,21 @@ import (
 // https://gitlab.com/cznic/sqlite/-/blob/master/go.mod
 var sqliteLibcMap = map[string]string{
 	"v1.37.0": "v1.62.1", // Memos v0.24.3
-	"v1.37.1": "v1.65.8", // v0.24.4-v0.25.0
+	"v1.37.1": "v1.65.7", // v0.24.4-v0.25.0
 	"v1.38.2": "v1.66.3", // v0.25.1-v0.26.2
 	"v1.46.1": "v1.67.6", // v0.26.3+
 	"v1.50.0": "v1.72.0", // v0.29.0-v0.30.0
 	"v1.56.0": "v1.74.4", // v0.30.0+
 	"v1.57.0": "v1.74.4",
+	"v1.58.0": "v1.75.6",
+	"v1.59.0": "v1.75.7",
+	"v1.60.0": "v1.77.1",
+	"v1.60.1": "v1.77.1",
+	"v1.61.0": "v1.79.0",
+	"v1.61.1": "v1.79.0",
+	"v1.62.0": "v1.80.1",
+	"v1.63.0": "v1.80.1",
+	"v1.64.0": "v1.80.1",
 }
 
 // Regex patterns for parsing go.mod
@@ -63,7 +72,7 @@ func PinnedLibc(sqliteVersion string) (string, bool) {
 // for a given sqlite version, used as the fallback source for unpinned
 // versions.
 func UpstreamGoModURL(sqliteVersion string) string {
-	return fmt.Sprintf("https://gitlab.com/cznic/sqlite/-/raw/%s/go.mod", sqliteVersion)
+	return fmt.Sprintf("https://proxy.golang.org/modernc.org/sqlite/@v/%s.mod", sqliteVersion)
 }
 
 // LibcFromUpstreamGoMod extracts the modernc.org/libc version from the contents

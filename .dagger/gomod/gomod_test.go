@@ -7,7 +7,7 @@ import (
 
 // maxLibcVersion is the newest libc version in sqliteLibcMap, used to model an
 // unpinned sqlite version in tests.
-const maxLibcVersion = "v1.74.4"
+const maxLibcVersion = "v1.80.1"
 
 // memosGoMod is a trimmed go.mod from usememos/memos (main, 2026-10-16):
 // modernc.org/sqlite is a direct dependency, modernc.org/libc its indirect pin.
@@ -73,9 +73,9 @@ func TestPinnedLibc(t *testing.T) {
 		want          string
 		found         bool
 	}{
-		{"newest pinned version", "v1.56.0", maxLibcVersion, true},
+		{"newest pinned version", "v1.64.0", maxLibcVersion, true},
 		{"oldest pinned version", "v1.37.0", "v1.62.1", true},
-		{"unpinned version", "v1.59.0", "", false},
+		{"unpinned version", "v1.65.0", "", false},
 	}
 
 	for _, tc := range cases {
@@ -94,10 +94,10 @@ func TestPinnedLibc(t *testing.T) {
 func TestUpstreamGoModURL(t *testing.T) {
 	// GIVEN an unpinned sqlite version
 	// WHEN
-	got := UpstreamGoModURL("v1.59.0")
+	got := UpstreamGoModURL("v1.65.0")
 
 	// THEN
-	want := "https://gitlab.com/cznic/sqlite/-/raw/v1.59.0/go.mod"
+	want := "https://proxy.golang.org/modernc.org/sqlite/@v/v1.65.0.mod"
 	if got != want {
 		t.Fatalf("UpstreamGoModURL() = %q, want %q", got, want)
 	}
