@@ -14,12 +14,12 @@ jobs:
 
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
 
       - name: Prune old ghcr.io dev images
-        uses: dataaxiom/ghcr-cleanup-action@d52806a0dc70b430571a37da1fde39733ffd640f
+        uses: dataaxiom/ghcr-cleanup-action@ac45a8c04b1eb4b27974ca79a0a74f344c93664b
         with:
           token: ${{ secrets.GHCR_TOKEN }}
           delete-tags: "*-dev.*,nightly*"
@@ -27,7 +27,7 @@ jobs:
           delete-untagged: true
 
       - name: Prune orphaned GHCR attestation manifests
-        uses: dataaxiom/ghcr-cleanup-action@d52806a0dc70b430571a37da1fde39733ffd640f
+        uses: dataaxiom/ghcr-cleanup-action@ac45a8c04b1eb4b27974ca79a0a74f344c93664b
         with:
           token: ${{ secrets.GHCR_TOKEN }}
           package: memos-builds
