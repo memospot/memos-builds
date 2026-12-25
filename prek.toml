@@ -43,7 +43,7 @@ hooks = [
 [[repos]]
 repo = "local"
 hooks = [
-    { id = "shellcheck", name = "shellcheck", language = "system", entry = "shellcheck -s ash", files = "\\.sh$" },
+    { id = "shellcheck", name = "shellcheck", language = "system", entry = "shellcheck -s dash", files = "\\.sh$" },
 ]
 
 # --- Code validation ---

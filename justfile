@@ -142,7 +142,7 @@ fmt:
 
 lint:
     golangci-lint run ./.dagger/. ./.dagger/buildplan/. ./.dagger/gomod/.
-    shellcheck -s ash container/entrypoint.sh
+    shellcheck -s dash container/entrypoint.sh
 
 test:
     go test -v ./.dagger/. ./.dagger/buildplan/. ./.dagger/gomod/.

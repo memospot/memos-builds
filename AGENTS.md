@@ -128,7 +128,7 @@ Run `just --list` for all recipes. Most operations require Docker.
   `.dagger/dagger.gen.go`. `golangci-lint` targets `./.dagger/.`,
   `./.dagger/buildplan/.`, and `./.dagger/gomod/.`. Adding other `*.go` trees
   requires updating config and CI.
-- **Shellcheck** runs with `-s ash` on `container/entrypoint.sh`.
+- **Shellcheck** runs with `-s dash` on `container/entrypoint.sh`.
 - **prek hooks** configured in `prek.toml`: trailing-whitespace, end-of-file-fixer,
   YAML/JSON/TOML checks, large-file guard, zizmor (GitHub Actions security),
   and shellcheck.
