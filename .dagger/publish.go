@@ -136,13 +136,13 @@ func (m *MemosBuilds) publishContainers(
 			"docker.io/lincolnthalles/memos",
 			dockerHubUser,
 			dockerHubPassword,
-			dagger.ImageMediaTypesOcimediaTypes,
+			dagger.ImageMediaTypesOci,
 		},
 		{
 			"ghcr.io/memospot/memos-builds",
 			ghcrUser,
 			ghcrPassword,
-			dagger.ImageMediaTypesOcimediaTypes,
+			dagger.ImageMediaTypesOci,
 		},
 	}
 	for _, target := range publishTargets {
