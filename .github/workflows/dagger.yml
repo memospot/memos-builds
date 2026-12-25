@@ -111,7 +111,7 @@ jobs:
           if ([ "${{ inputs.publish-containers }}" = "true" ] && [ "$HAS_DOCKER" = "true" ] && [ "$HAS_GHCR" = "true" ]) || \
               [ "${{ github.event_name }}" = "push" ] || \
               [ "${{ github.event_name }}" = "schedule" ]; then
-            echo "args=--docker-hub-user lincolnthalles --docker-hub-password env:DOCKER_TOKEN --ghcr-user ${GITHUB_ACTOR} --ghcr-password env:GHCR_TOKEN" >> $GITHUB_OUTPUT
+            echo "args=--docker-hub-user lincolnthalles --docker-hub-password env://DOCKER_TOKEN --ghcr-user ${GITHUB_ACTOR} --ghcr-password env://GHCR_TOKEN" >> $GITHUB_OUTPUT
           else
             echo "args=" >> $GITHUB_OUTPUT
           fi
@@ -119,7 +119,7 @@ jobs:
       - name: Build release artifacts
         uses: memospot/action-dagger@373c5782d0daec4437049d9b1c87f4c37b534324 # v1.0.2
         with:
-          version: latest
+          version: v1.0.0
           verb: call
           args: >-
             publish

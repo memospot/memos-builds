@@ -1,5 +1,5 @@
 #!/usr/bin/env ash
-# shellcheck shell=ash
+# shellcheck shell=dash
 #
 # This custom entry point does a few things:
 # - Sets the timezone.

@@ -25,8 +25,8 @@ dagger call build-containers --source=. export --path=./containers
 
 # Full publish (archives + container push)
 dagger call publish --source=. --version=26.10.0 \
-  --docker-hub-user=USER --docker-hub-password=env:DOCKER_TOKEN \
-  --ghcr-user=USER --ghcr-password=env:GITHUB_TOKEN \
+  --docker-hub-user=USER --docker-hub-password=env://DOCKER_TOKEN \
+  --ghcr-user=USER --ghcr-password=env://GITHUB_TOKEN \
   export --path=./dist
 ```
 
@@ -73,9 +73,9 @@ dagger call publish
 | `publish`          | `--source`              | `.`      | Host source directory                                      |
 |                    | `--version`             | required | Git tag for the release                                    |
 |                    | `--docker-hub-user`     | —        | Docker Hub username                                        |
-|                    | `--docker-hub-password` | —        | Docker Hub token (use `env:VAR`)                           |
+|                    | `--docker-hub-password` | —        | Docker Hub token (use `env://VAR`)                         |
 |                    | `--ghcr-user`           | —        | GHCR username                                              |
-|                    | `--ghcr-password`       | —        | GHCR token (use `env:VAR`)                                 |
+|                    | `--ghcr-password`       | —        | GHCR token (use `env://VAR`)                               |
 
 ## Build Targets
 

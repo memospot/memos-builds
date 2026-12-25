@@ -112,7 +112,7 @@ Run `just --list` for all recipes. Most operations require Docker.
 
 ## Quirks and constraints
 
-- **Dagger module Go** pinned in `.go-version` (currently `1.26.1`). Must match
+- **Dagger module Go** pinned in `.go-version` (currently `1.27`). Must match
   the Dagger engine's `go.mod` (`cat dagger.json | jq -r .engineVersion`, then
   fetch that tag's `go.mod`). CI and `just validate` enforce it. Change with
   `just tidy <version>`. Never set this to the Memos Go version.
@@ -128,21 +128,23 @@ Run `just --list` for all recipes. Most operations require Docker.
   `.dagger/dagger.gen.go`. `golangci-lint` targets `./.dagger/.`,
   `./.dagger/buildplan/.`, and `./.dagger/gomod/.`. Adding other `*.go` trees
   requires updating config and CI.
-- **Shellcheck** runs with `-s ash` on `container/entrypoint.sh`.
+- **Shellcheck** runs with `-s dash` on `container/entrypoint.sh`.
 - **prek hooks** configured in `prek.toml`: trailing-whitespace, end-of-file-fixer,
   YAML/JSON/TOML checks, large-file guard, zizmor (GitHub Actions security),
   and shellcheck.
 - **Dagger SDK export rule**: PascalCase in `.dagger/main.go` → exported via
   `dagger functions`; camelCase → Dagger-internal.
-- **Dagger engine** version pinned in `dagger.json` (currently `v0.21.11`).
-- **Dagger codegen**: run `just dagger-codegen` after public signature changes
-  (`dagger develop --compat=skip`). `just update-deps` runs codegen without
-  `--compat=skip`. Both leave the generated `.dagger/.gitignore` in place.
-- **`.dagger` module deps are engine-owned**: Dependabot ignores
-  `go.opentelemetry.io/otel*` and `github.com/dagger/otel-go` for `/.dagger`
-  (see `.github/dependabot.yml`). They track the Dagger engine SDK; refresh
-  with `just update-deps` after bumping `dagger.json`. Drop the ignore only
-  when `dagger/otel-go` supports the OpenTelemetry `log` v1 API.
+- **Dagger engine** version pinned in `dagger.json` (currently `v1.0.0`).
+- **Dagger codegen**: `dagger develop` was removed in Dagger 1.0, so
+  `just dagger-codegen` and `just update-deps` no longer regenerate bindings.
+  The v1.0.0 bindings were generated via a scratch workspace migration
+  (`dagger generate WorkspaceSDK.generate`); completing the workspace
+  migration in this repo is follow-up work. Until then, regeneration needs a
+  scratch workspace copy or a 0.21.x CLI.
+- **`.dagger` module deps are engine-owned**: they track the Dagger engine
+  SDK; refresh after bumping `dagger.json`. The Dependabot ignore and the
+  `log` `replace` pins were dropped with the v1.0.0 bump because
+  `dagger/otel-go` now supports the OpenTelemetry `log` v1 API.
 - **All `dagger call` invocations MUST pass `--source=.`**. Artifacts land in
   `./dist/`.
 - **`--version` accepts**: legacy `v0.x` tags, bare or `v`-prefixed calendar

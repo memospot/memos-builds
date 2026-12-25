@@ -42,7 +42,7 @@ func (m *MemosBuilds) resolveVersion(
 
 	switch plan.RefKind {
 	case buildplan.RefCommit:
-		gitSrc = git.Commit(plan.Ref).Tree(treeOpts)
+		gitSrc = git.Commit(plan.Ref).Tree(dagger.GitCommitTreeOpts{Depth: 1})
 		commit = plan.Ref
 	case buildplan.RefTag:
 		ref := git.Tag(plan.Ref)

@@ -48,6 +48,7 @@ Security: in case of vulnerabilities.
 - Fixed `TagsForRegistry` returning `dev` for `v`-prefixed calendar versions such as `v26.10.0`; stability is now decided on the bare version.
 - Fixed `FilterTargets` aliasing the global target list for empty and `all` selections; it now returns a copy.
 - Warn during the build when `modernc.org/libc` becomes a direct dependency, since the libc pin only rewrites the `// indirect` form.
+- Fixed the daily `Build and Release` workflow failing with `secret address must name its provider with a scheme` after Dagger v1.0.0 changed secret addresses: upgraded the module to Dagger v1.0.0, pinned the workflow to that version, and switched registry secrets to the `env://` syntax.
 
 ## [0.26.0] - 2026-02-02
 
