@@ -66,10 +66,12 @@ func (m *MemosBuilds) buildContainer(
 
 // ensurePlatformVariant preserves amd64 microarchitecture variants.
 //
-// Dagger's `Container.From` resolves platform to the base image manifest.
-// Since upstream base images publish amd64 without microarchitecture variants,
-// linux/amd64/v2 and linux/amd64/v3 collapse to linux/amd64 unless we
-// re-import into a container explicitly pinned to the target platform.
+// Dagger 1.0 resolves both `Container.From` and `Container.Import` to the
+// base image's plain linux/amd64 platform (verified against the engine), so
+// linux/amd64/v2 and linux/amd64/v3 collapse and Publish rejects them as
+// duplicates. Copying the rootfs into a scratch container pinned to the
+// target platform keeps the variant in the container metadata; the runtime
+// configuration is not part of a rootfs, so it is re-applied afterwards.
 func (m *MemosBuilds) ensurePlatformVariant(
 	ctr *dagger.Container,
 	target buildplan.BuildMatrix,
@@ -78,8 +80,24 @@ func (m *MemosBuilds) ensurePlatformVariant(
 		return ctr
 	}
 	platform := target.DockerPlatform()
-	return dag.Container(dagger.ContainerOpts{Platform: dagger.Platform(platform)}).
-		Import(ctr.AsTarball())
+	rooted := dag.Container(dagger.ContainerOpts{Platform: dagger.Platform(platform)}).
+		WithRootfs(ctr.Rootfs())
+	return m.applyAlpineConfig(rooted)
+}
+
+// applyAlpineConfig sets the runtime configuration of an Alpine container.
+// Shared by containers built directly and by variant containers re-rooted
+// on a scratch container, which carries only the filesystem and inherits
+// no base-image PATH, so Alpine's default PATH is set explicitly.
+func (m *MemosBuilds) applyAlpineConfig(ctr *dagger.Container) *dagger.Container {
+	return ctr.
+		WithEnvVariable("PATH", "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin").
+		WithWorkdir("/usr/local/bin").
+		With(m.addContainerEnv).
+		WithExposedPort(5230).
+		WithUser("root").
+		WithEntrypoint([]string{"/init"}).
+		WithDefaultArgs([]string{"/usr/local/bin/memos"})
 }
 
 // buildAlpineContainer creates an Alpine-based container.
@@ -93,22 +111,18 @@ func (m *MemosBuilds) buildAlpineContainer(
 	newFilePerms := dagger.ContainerWithFileOpts{Permissions: 0755}
 	platform := target.DockerPlatform()
 
-	return dag.Container(dagger.ContainerOpts{Platform: dagger.Platform(platform)}).
+	ctr := dag.Container(dagger.ContainerOpts{Platform: dagger.Platform(platform)}).
 		From(buildconsts.PRIMARY_IMAGE).
 		WithExec([]string{"apk", "add", "--no-cache", "tzdata", "ca-certificates", "su-exec"}).
 		WithDirectory("/var/opt/memos", dag.Directory()).
-		WithWorkdir("/usr/local/bin").
 		WithFile("/usr/local/bin/memos", binary, newFilePerms).
 		WithNewFile("/usr/share/memos/buildinfo", fmt.Sprintf("TARGETPLATFORM=%s\n", platform)).
 		WithExec([]string{"sh", "-c", `
 			echo "SHA256SUM=$(sha256sum /usr/local/bin/memos | cut -d' ' -f1)" >> /usr/share/memos/buildinfo
 		`}).
-		WithFile("/init", entrypoint, newFilePerms).
-		With(m.addContainerEnv).
-		WithExposedPort(5230).
-		WithUser("root").
-		WithEntrypoint([]string{"/init"}).
-		WithDefaultArgs([]string{"/usr/local/bin/memos"})
+		WithFile("/init", entrypoint, newFilePerms)
+
+	return m.applyAlpineConfig(ctr)
 }
 
 // buildBusyBoxARMv5Container creates a BusyBox-based container.
