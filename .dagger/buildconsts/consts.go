@@ -8,7 +8,7 @@ package buildconsts
 // Container base image to use for the project.
 //
 // Note: An Alpine image is expected at several build steps.
-const PRIMARY_IMAGE string = "alpine:3.24.4"
+const PRIMARY_IMAGE string = "alpine:3.25.1"
 
 // Container base image to use for the ARMv5 build.
 //
@@ -22,7 +22,7 @@ const GOLANG_BUILD_IMAGE string = "golang:1.27.5-alpine"
 const NODE_BUILD_IMAGE string = "node:24-alpine"
 
 // Container image to use for proto builds.
-const BUF_IMAGE string = "bufbuild/buf:1.75.0"
+const BUF_IMAGE string = "bufbuild/buf:1.76.0"
 
 // Memos build Go version.
 //
