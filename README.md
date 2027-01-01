@@ -111,7 +111,7 @@ docker run --detach --name memos --publish 5230:5230 \
 | Platform  | Image              |
 | --------- | ------------------ |
 | arm/v5    | busybox:1.38-glibc |
-| All other | alpine:3.24        |
+| All other | alpine:3.25        |
 
 > [!TIP]
 >
